@@ -1,0 +1,28 @@
+<div style="max-width: 800px; margin: 32px auto; font-family: system-ui, -apple-system, sans-serif;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h1 style="margin: 0;">CUHK Lost &amp; Found</h1>
+    <div>
+      <% if logged_in? %>
+        <span style="margin-right: 12px;">Signed in as <strong><%= current_user.name %></strong> (<%= current_user.role %>)</span>
+        <%= button_to "Log Out", logout_path, method: :delete %>
+      <% else %>
+        <%= link_to "Sign In", login_path %>
+      <% end %>
+    </div>
+  </div>
+
+  <% if flash[:notice] %>
+    <p style="color: #166534;"><%= flash[:notice] %></p>
+  <% end %>
+  <% if flash[:alert] %>
+    <p style="color: #991b1b;"><%= flash[:alert] %></p>
+  <% end %>
+
+  <ul>
+    <% @items.each do |item| %>
+      <li>
+        <strong><%= item.title %></strong> — <%= item.organization.name %> (Status: <%= item.status %>)
+      </li>
+    <% end %>
+  </ul>
+</div>

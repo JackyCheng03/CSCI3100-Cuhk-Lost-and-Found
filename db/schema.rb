@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_08_062402) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_072734) do
   create_table "claims", force: :cascade do |t|
     t.integer "item_id", null: false
     t.integer "user_id", null: false
@@ -26,7 +26,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_062402) do
 
   create_table "items", force: :cascade do |t|
     t.integer "organization_id", null: false
-    t.integer "user_id", null: false
+    t.integer "user_id"
     t.string "title"
     t.text "description"
     t.string "category"
@@ -53,7 +53,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_062402) do
     t.string "email"
     t.string "password_digest"
     t.string "role"
-    t.integer "organization_id", null: false
+    t.integer "organization_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["organization_id"], name: "index_users_on_organization_id"
