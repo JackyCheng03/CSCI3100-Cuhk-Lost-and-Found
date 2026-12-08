@@ -1,4 +1,7 @@
 class ItemsController < ApplicationController
+  before_action :require_login, only: [:mark_collected]
+  before_action :require_staff, only: [:mark_collected]
+
   def index
     @organizations = Organization.order(:name)
     @items = Item.includes(:organization).order(found_on: :desc, created_at: :desc)
@@ -27,5 +30,21 @@ class ItemsController < ApplicationController
 
   def show
     @item = Item.includes(:organization, claims: :user).find(params[:id])
+  end
+
+  def mark_collected
+    @item = Item.find(params[:id])
+
+    # Ensure staff belongs to the organization that holds this item
+    if current_user.organization_id.present? && current_user.organization_id != @item.organization_id
+      redirect_to item_path(@item), alert: "You are not authorized to manage items for #{@item.organization.name}."
+      return
+    end
+
+    if @item.mark_collected!
+      redirect_to item_path(@item), notice: "Item marked as collected and closed."
+    else
+      redirect_to item_path(@item), alert: "Cannot mark collected without an approved claim."
+    end
   end
 end

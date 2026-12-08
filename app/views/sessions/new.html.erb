@@ -21,7 +21,12 @@
 
     <div style="margin-bottom: 20px;">
       <%= f.label :password, "Password", style: "display: block; font-weight: 600; margin-bottom: 6px; color: #334155;" %>
-      <%= f.password_field :password, required: true, placeholder: "Enter your password", style: "width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px;" %>
+      <div style="position: relative; display: flex; align-items: center;">
+        <%= f.password_field :password, id: "password-input", required: true, placeholder: "Enter your password", style: "width: 100%; padding: 10px 50px 10px 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px;" %>
+        <button type="button" id="toggle-password-btn" onclick="togglePasswordVisibility()" style="position: absolute; right: 8px; background: none; border: none; color: #64748b; font-size: 13px; font-weight: 600; cursor: pointer; padding: 4px 6px;">
+          Show
+        </button>
+      </div>
     </div>
 
     <div>
@@ -29,3 +34,18 @@
     </div>
   <% end %>
 </div>
+
+<script>
+  function togglePasswordVisibility() {
+    const passwordInput = document.getElementById("password-input");
+    const toggleBtn = document.getElementById("toggle-password-btn");
+
+    if (passwordInput.type === "password") {
+      passwordInput.type = "text";
+      toggleBtn.textContent = "Hide";
+    } else {
+      passwordInput.type = "password";
+      toggleBtn.textContent = "Show";
+    }
+  }
+</script>

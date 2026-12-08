@@ -34,17 +34,17 @@ student2 = User.find_or_create_by!(email: "alex@link.cuhk.edu.hk") do |u|
 end
 
 # Library Staff
-lib_staff = User.find_or_create_by!(email: "lib_staff@cuhk.edu.hk") do |u|
-  u.name = "Library Duty Staff"
-  u.password = "StaffPass123!"
+lib_staff = User.find_or_create_by!(email: "lib_staff@link.cuhk.edu.hk") do |u|
+  u.name = "Library Staff"
+  u.password = "SPassword123!"
   u.role = "staff"
   u.organization = library
 end
 
 # Sports Centre Staff
-sports_staff = User.find_or_create_by!(email: "sports_staff@cuhk.edu.hk") do |u|
+sports_staff = User.find_or_create_by!(email: "sports_staff@link.cuhk.edu.hk") do |u|
   u.name = "Sports Centre Staff"
-  u.password = "StaffPass123!"
+  u.password = "SPassword123!"
   u.role = "staff"
   u.organization = sports_centre
 end
