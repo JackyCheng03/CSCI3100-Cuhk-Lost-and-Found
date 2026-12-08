@@ -10,5 +10,58 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 0) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_062402) do
+  create_table "claims", force: :cascade do |t|
+    t.integer "item_id", null: false
+    t.integer "user_id", null: false
+    t.text "proof_description"
+    t.string "contact_details"
+    t.string "status"
+    t.datetime "resolved_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["item_id"], name: "index_claims_on_item_id"
+    t.index ["user_id"], name: "index_claims_on_user_id"
+  end
+
+  create_table "items", force: :cascade do |t|
+    t.integer "organization_id", null: false
+    t.integer "user_id", null: false
+    t.string "title"
+    t.text "description"
+    t.string "category"
+    t.string "location_found"
+    t.string "status"
+    t.date "found_on"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["organization_id"], name: "index_items_on_organization_id"
+    t.index ["user_id"], name: "index_items_on_user_id"
+  end
+
+  create_table "organizations", force: :cascade do |t|
+    t.string "name"
+    t.string "code"
+    t.string "location"
+    t.string "contact_info"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "users", force: :cascade do |t|
+    t.string "name"
+    t.string "email"
+    t.string "password_digest"
+    t.string "role"
+    t.integer "organization_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["organization_id"], name: "index_users_on_organization_id"
+  end
+
+  add_foreign_key "claims", "items"
+  add_foreign_key "claims", "users"
+  add_foreign_key "items", "organizations"
+  add_foreign_key "items", "users"
+  add_foreign_key "users", "organizations"
 end
