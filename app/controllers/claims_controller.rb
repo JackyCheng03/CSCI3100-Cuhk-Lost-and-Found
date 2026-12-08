@@ -1,12 +1,12 @@
 class ClaimsController < ApplicationController
   before_action :require_login
-  before_action :require_student, only: [:create, :my_claims]
-  before_action :require_staff, only: [:approve, :reject]
+  before_action :require_student, only: [ :create, :my_claims ]
+  before_action :require_staff, only: [ :approve, :reject ]
 
   def my_claims
     @claims = current_user.claims.includes(item: :organization).order(created_at: :desc)
   end
-  
+
   def create
     @item = Item.find(params[:item_id])
 

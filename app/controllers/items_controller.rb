@@ -1,6 +1,6 @@
 class ItemsController < ApplicationController
-  before_action :require_login, only: [:mark_collected]
-  before_action :require_staff, only: [:mark_collected]
+  before_action :require_login, only: [ :mark_collected ]
+  before_action :require_staff, only: [ :mark_collected ]
 
   def index
     @organizations = Organization.order(:name)
