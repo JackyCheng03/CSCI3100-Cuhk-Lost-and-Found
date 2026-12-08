@@ -20,7 +20,7 @@ class ClaimsController < ApplicationController
     @claim.status = "pending"
 
     if @claim.save
-      redirect_to item_path(@item), notice: "Your claim has been submitted for facility staff review."
+      redirect_to my_claims_path, notice: "Your claim has been submitted! You can track its status below."
     else
       redirect_to item_path(@item), alert: @claim.errors.full_messages.join(", ")
     end
@@ -29,8 +29,7 @@ class ClaimsController < ApplicationController
   def approve
     claim = Claim.find(params[:id])
     item = claim.item
-
-    authorize_facility_staff!(item)
+    return unless authorize_facility_staff!(item)
 
     if claim.approve!
       redirect_to item_path(item), notice: "Claim by #{claim.user.name} approved."
@@ -42,8 +41,7 @@ class ClaimsController < ApplicationController
   def reject
     claim = Claim.find(params[:id])
     item = claim.item
-
-    authorize_facility_staff!(item)
+    return unless authorize_facility_staff!(item)
 
     if claim.reject!
       redirect_to item_path(item), notice: "Claim by #{claim.user.name} was rejected."
@@ -65,9 +63,9 @@ class ClaimsController < ApplicationController
   end
 
   def authorize_facility_staff!(item)
-    # Ensure staff belongs to the organization responsible for this item
-    if current_user.organization_id.present? && current_user.organization_id != item.organization_id
-      redirect_to item_path(item), alert: "You are not authorized to manage items for #{item.organization.name}."
-    end
+    return true if current_user.organization_id.blank? || current_user.organization_id == item.organization_id
+
+    redirect_to item_path(item), alert: "You are not authorized to manage items for #{item.organization.name}."
+    false
   end
 end
