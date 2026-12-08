@@ -1,0 +1,93 @@
+<div style="max-width: 900px; margin: 32px auto; padding: 0 16px; font-family: system-ui, -apple-system, sans-serif; color: #1e293b;">
+  <!-- Header Bar -->
+  <header style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; border-bottom: 1px solid #e2e8f0; margin-bottom: 24px;">
+    <div>
+      <%= link_to "&larr; Browse All Items".html_safe, root_path, style: "color: #0284c7; text-decoration: none; font-size: 13px; font-weight: 600; display: inline-block; margin-bottom: 6px;" %>
+      <h1 style="margin: 0; font-size: 24px; color: #0f172a;">My Claimed Items</h1>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end;">
+      <span style="font-size: 14px; margin-right: 12px;">
+        Signed in as <strong><%= current_user.name %></strong>
+      </span>
+      <%= button_to "Log Out", logout_path, method: :delete, style: "padding: 6px 14px; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer; font-size: 13px;" %>
+    </div>
+  </header>
+
+  <!-- Flash Messages -->
+  <% if flash[:notice] %>
+    <div style="background-color: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; padding: 10px 14px; border-radius: 6px; margin-bottom: 20px;">
+      <%= flash[:notice] %>
+    </div>
+  <% end %>
+  <% if flash[:alert] %>
+    <div style="background-color: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 10px 14px; border-radius: 6px; margin-bottom: 20px;">
+      <%= flash[:alert] %>
+    </div>
+  <% end %>
+
+  <% if @claims.empty? %>
+    <div style="text-align: center; padding: 48px 16px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px;">
+      <h3 style="margin: 0 0 8px; color: #475569;">No claims submitted yet</h3>
+      <p style="margin: 0 0 16px; font-size: 14px; color: #94a3b8;">If you lost an item, browse our catalog and submit a claim with identifying details.</p>
+      <%= link_to "Browse Lost Items", root_path, style: "padding: 8px 16px; background: #0284c7; color: white; text-decoration: none; border-radius: 6px; font-size: 14px; font-weight: 600;" %>
+    </div>
+  <% else %>
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      <% @claims.each do |claim| %>
+        <article style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div>
+              <span style="font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase;">
+                <%= claim.item.organization.name %> (<%= claim.item.organization.code %>)
+              </span>
+              <h2 style="margin: 4px 0 0; font-size: 18px; color: #0f172a;">
+                <%= link_to claim.item.title, item_path(claim.item), style: "text-decoration: none; color: inherit;" %>
+              </h2>
+            </div>
+
+            <!-- Claim Status Badge -->
+            <% case claim.status %>
+            <% when "pending" %>
+              <span style="background: #fef9c3; color: #854d0e; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 9999px;">
+                UNDER REVIEW
+              </span>
+            <% when "approved" %>
+              <% if claim.item.collected? %>
+                <span style="background: #f1f5f9; color: #475569; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 9999px;">
+                  COLLECTED
+                </span>
+              <% else %>
+                <span style="background: #dcfce7; color: #15803d; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 9999px;">
+                  READY FOR COLLECTION
+                </span>
+              <% end %>
+            <% when "rejected" %>
+              <span style="background: #fee2e2; color: #991b1b; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 9999px;">
+                CLAIM REJECTED
+              </span>
+            <% end %>
+          </div>
+
+          <!-- Description and Proof -->
+          <div style="font-size: 14px; color: #475569; line-height: 1.5; margin-bottom: 12px;">
+            <p style="margin: 0 0 6px;"><strong>My Proof:</strong> <%= claim.proof_description %></p>
+            <p style="margin: 0; font-size: 13px; color: #64748b;">Contact: <%= claim.contact_details %></p>
+          </div>
+
+          <!-- Collection Advice Box if Approved -->
+          <% if claim.approved? && !claim.item.collected? %>
+            <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px; padding: 12px; font-size: 13px; color: #166534; margin-top: 12px;">
+              <strong>Collection Instructions:</strong> Please bring your CUHK Student ID card to <strong><%= claim.item.organization.name %> (<%= claim.item.organization.location %>)</strong> during counter service hours to collect your item.
+            </div>
+          <% end %>
+
+          <div style="border-top: 1px solid #f1f5f9; padding-top: 10px; margin-top: 12px; font-size: 12px; color: #94a3b8; display: flex; justify-content: space-between;">
+            <span>Submitted on <%= claim.created_at.strftime("%b %d, %Y %H:%M") %></span>
+            <%= link_to "View Item Page &rarr;".html_safe, item_path(claim.item), style: "color: #0284c7; text-decoration: none; font-weight: 600;" %>
+          </div>
+        </article>
+      <% end %>
+    </div>
+  <% end %>
+</div>

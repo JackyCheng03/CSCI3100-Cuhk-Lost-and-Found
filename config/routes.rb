@@ -8,6 +8,9 @@ Rails.application.routes.draw do
   post   "/login",  to: "sessions#create"
   delete "/logout", to: "sessions#destroy", as: :logout
 
+  # Student claims tracking dashboard
+  get "/my_claims", to: "claims#my_claims", as: :my_claims
+
   # Item browsing and nested claim submission
   resources :items, only: [:index, :show] do
     member do

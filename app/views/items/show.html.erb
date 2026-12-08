@@ -3,14 +3,20 @@
   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
     <%= link_to "&larr; Back to Lost &amp; Found".html_safe, items_path, style: "color: #0284c7; text-decoration: none; font-size: 14px; font-weight: 600;" %>
 
-    <div>
+    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end;">
       <% if logged_in? %>
-        <span style="font-size: 14px; margin-right: 12px;">
-          <strong><%= current_user.name %></strong> (<%= current_user.role.capitalize %>)
+        <% if student? %>
+          <%= link_to "My Claims", my_claims_path, style: "font-size: 14px; color: #0284c7; font-weight: 600; text-decoration: none; white-space: nowrap;" %>
+        <% end %>
+        <span style="font-size: 14px; white-space: nowrap;">
+          Signed in as <strong><%= current_user.name %></strong>
+          <span style="display: inline-block; padding: 2px 8px; font-size: 12px; border-radius: 9999px; background: #e0f2fe; color: #0369a1; font-weight: 600; margin-left: 4px;">
+            <%= current_user.role.capitalize %>
+          </span>
         </span>
-        <%= button_to "Log Out", logout_path, method: :delete, style: "padding: 6px 12px; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer; font-size: 13px;" %>
+        <%= button_to "Log Out", logout_path, method: :delete, style: "padding: 6px 12px; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer; font-size: 13px; white-space: nowrap;" %>
       <% else %>
-        <%= link_to "Sign In", login_path, style: "padding: 7px 14px; background: #0284c7; color: white; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600;" %>
+        <%= link_to "Sign In", login_path, style: "display: inline-block; padding: 7px 14px; background: #0284c7; color: white; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; white-space: nowrap;" %>
       <% end %>
     </div>
   </div>
