@@ -4,27 +4,30 @@ class ItemsController < ApplicationController
 
   def index
     @organizations = Organization.order(:name)
+    @categories = Item.where.not(category: [ nil, "" ]).distinct.order(:category).pluck(:category)
+    @statuses = Item.where.not(status: [ nil, "" ]).distinct.order(:status).pluck(:status)
     @items = Item.includes(:organization).order(found_on: :desc, created_at: :desc)
 
-    # Filter by organization / facility
     if params[:organization_id].present?
       @items = @items.where(organization_id: params[:organization_id])
     end
 
-    # Filter by category
     if params[:category].present?
       @items = @items.where(category: params[:category])
     end
 
-    # Filter by status (optional, default to showing non-collected or all)
     if params[:status].present?
       @items = @items.where(status: params[:status])
     end
 
-    # Search keyword in title or description
     if params[:query].present?
-      keyword = "%#{params[:query].to_s.strip}%"
-      @items = @items.where("title LIKE ? OR description LIKE ?", keyword, keyword)
+      keyword = "%#{ActiveRecord::Base.sanitize_sql_like(params[:query].to_s.strip)}%"
+      @items = @items.where(
+        "LOWER(title) LIKE LOWER(?) OR LOWER(description) LIKE LOWER(?) OR LOWER(location_found) LIKE LOWER(?)",
+        keyword,
+        keyword,
+        keyword
+      )
     end
   end
 
