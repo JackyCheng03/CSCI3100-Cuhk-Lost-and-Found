@@ -31,6 +31,10 @@ When("I select {string} from {string}") do |option, field|
   select option, from: field
 end
 
+When("I click {string}") do |link_text|
+  click_link link_text
+end
+
 Then("I should not see {string}") do |text|
   expect(page).not_to have_content(text)
 end

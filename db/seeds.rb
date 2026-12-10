@@ -49,6 +49,14 @@ sports_staff = User.find_or_create_by!(email: "sports_staff@link.cuhk.edu.hk") d
   u.organization = sports_centre
 end
 
+# College Staff
+lws_staff = User.find_or_create_by!(email: "lws_staff@link.cuhk.edu.hk") do |u|
+  u.name = "Lee Woo Sing College Staff"
+  u.password = "SPassword123!"
+  u.role = "staff"
+  u.organization = college
+end
+
 puts "Seeding sample items and claims..."
 
 # 1. Available Item (Ready for claims)
@@ -56,6 +64,7 @@ umbrella = Item.find_or_create_by!(
   title: "Black Foldable Umbrella",
   organization: library
 ) do |item|
+  item.user = lib_staff
   item.category = "other"
   item.location_found = "G/F near entrance"
   item.description = "Black compact umbrella left on the umbrella rack."
@@ -68,10 +77,11 @@ calc = Item.find_or_create_by!(
   title: "Casio fx-50FH Super FX PLUS Calculator",
   organization: library
 ) do |item|
+  item.user = lib_staff
   item.category = "electronics"
-  item.location_found = "LG/F Quiet Study Area Desk 14"
+  item.location_found = "LG/F Study Area"
   item.description = "Scientific calculator with official HKEAA approval stamp on it."
-  item.status = "available"
+  item.status = "claim_pending"
   item.found_on = Date.today - 3
 end
 
@@ -86,6 +96,7 @@ bottle = Item.find_or_create_by!(
   title: "Blue Stainless Steel Water Bottle",
   organization: sports_centre
 ) do |item|
+  item.user = sports_staff
   item.category = "other"
   item.location_found = "Badminton Court 2 Bench"
   item.description = "500ml metallic blue vacuum insulated bottle."
@@ -97,6 +108,32 @@ collected_claim = Claim.find_or_create_by!(item: bottle, user: student2) do |cla
   claim.proof_description = "Minor dent on bottom rim and a sticker on the cap."
   claim.contact_details = "98765432"
   claim.status = "pending"
+end
+
+# 4. Available Item (Clothing — Lee Woo Sing College)
+jacket = Item.find_or_create_by!(
+  title: "White Windbreaker Jacket",
+  organization: college
+) do |item|
+  item.user = lws_staff
+  item.category = "clothing"
+  item.location_found = "G/F Common Room"
+  item.description = "Lightweight white zip-up windbreaker jacket left on a chair."
+  item.status = "available"
+  item.found_on = Date.today - 1
+end
+
+# 5. Available Item (Other — Lee Woo Sing College Canteen, belongs to Alex)
+student_card = Item.find_or_create_by!(
+  title: "CUHK WS Access+ Card",
+  organization: college
+) do |item|
+  item.user = lws_staff
+  item.category = "other"
+  item.location_found = "LG2 Canteen"
+  item.description = "CUHK WS Access+ Card found near the canteen tray return counter. Owner name and SID held for verification."
+  item.status = "available"
+  item.found_on = Date.today - 1
 end
 
 # Transition through the model lifecycle to verify it works

@@ -28,3 +28,16 @@ Feature: Item claim submission and review lifecycle
     Then I should see "Claim by Austin Student approved."
     When I press "Mark as Collected"
     Then I should see "COLLECTED"
+
+  Scenario: Facility staff logs a new found item
+    Given I am logged in as "lib_staff@link.cuhk.edu.hk" with password "SPassword123!"
+    And I am on the items page
+    When I click "Report Found Item"
+    And I fill in "Item Title" with "iPad Air"
+    And I select "Electronics" from "Category"
+    And I fill in "Location Found" with "University Library 4/F"
+    And I fill in "Description" with "Space grey iPad Air with Apple Pencil"
+    And I press "Log Found Item"
+    Then I should see "Found item logged successfully."
+    And I should see "iPad Air"
+    And I should see "AVAILABLE"
