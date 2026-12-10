@@ -76,7 +76,7 @@ Running `db:seed` creates **three CUHK facilities** (`University Library`, `Univ
 
 ## Testing, Coverage & CI
 
-* **GitHub Actions CI Run:** [Latest Code Run #26](https://github.com/JackyCheng03/CSCI3100-Cuhk-Lost-and-Found/actions/runs/48622410282) | [All Workflow Runs](https://github.com/JackyCheng03/CSCI3100-Cuhk-Lost-and-Found/actions)
+* **GitHub Actions CI Run:** [Latest Code Run #29](https://github.com/JackyCheng03/CSCI3100-Cuhk-Lost-and-Found/commit/cce7f44fa15f37b55043a75c0277610832dfedb4) | [All Workflow Runs](https://github.com/JackyCheng03/CSCI3100-Cuhk-Lost-and-Found/actions)
 * **Reported Code Coverage:** `88.77%` (`166 / 187` lines, measured via **SimpleCov**)
 
 ### Running Tests, Coverage & Linter Locally
