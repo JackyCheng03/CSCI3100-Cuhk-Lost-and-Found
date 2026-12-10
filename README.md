@@ -15,7 +15,7 @@ A centralized web application for The Chinese University of Hong Kong (CUHK) com
 ---
 
 ## Live Deployment & Demo Accounts
-* **Deployed Application URL:** `[FILL IN DEPLOYED URL]`
+* **Deployed Application URL:** `https://csci3100-cuhk-lost-and-found.onrender.com`
 
 Running `db:seed` creates **three CUHK facilities** (`University Library`, `University Sports Centre`, `Lee Woo Sing College`), sample items across item statuses, and demo accounts for both roles:
 
