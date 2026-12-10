@@ -10,6 +10,8 @@
       <% if logged_in? %>
         <% if student? %>
           <%= link_to "My Claims", my_claims_path, style: "margin-right: 14px; font-size: 14px; color: #0284c7; font-weight: 600; text-decoration: none;" %>
+        <% elsif staff? %>
+          <%= link_to "+ Report Found Item", new_item_path, style: "padding: 7px 14px; background: #0284c7; color: white; border-radius: 6px; font-size: 13px; font-weight: 600; text-decoration: none;" %>
         <% end %>
         <span style="font-size: 14px; margin-right: 12px;">
           Signed in as <strong><%= current_user.name %></strong> 

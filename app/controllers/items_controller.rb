@@ -1,6 +1,6 @@
 class ItemsController < ApplicationController
-  before_action :require_login, only: [ :mark_collected ]
-  before_action :require_staff, only: [ :mark_collected ]
+  before_action :require_login, only: [ :new, :create, :mark_collected ]
+  before_action :require_staff, only: [ :new, :create, :mark_collected ]
 
   def index
     @organizations = Organization.order(:name)
@@ -35,6 +35,28 @@ class ItemsController < ApplicationController
     @item = Item.includes(:organization, claims: :user).find(params[:id])
   end
 
+  def new
+    @item = Item.new(
+      found_on: Date.current,
+      organization_id: current_user.organization_id
+    )
+    @organizations = Organization.order(:name)
+  end
+
+  def create
+    @item = Item.new(item_params)
+    @item.user = current_user
+    @item.status = "available"
+    @item.organization_id = current_user.organization_id if current_user.organization_id.present?
+
+    if @item.save
+      redirect_to item_path(@item), notice: "Found item logged successfully."
+    else
+      @organizations = Organization.order(:name)
+      render :new, status: :unprocessable_entity
+    end
+  end
+
   def mark_collected
     @item = Item.find(params[:id])
 
@@ -49,5 +71,11 @@ class ItemsController < ApplicationController
     else
       redirect_to item_path(@item), alert: "Cannot mark collected without an approved claim."
     end
+  end
+
+  private
+
+  def item_params
+    params.require(:item).permit(:title, :description, :category, :location_found, :found_on, :organization_id)
   end
 end

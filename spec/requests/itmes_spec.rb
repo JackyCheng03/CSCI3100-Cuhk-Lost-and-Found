@@ -57,4 +57,68 @@ RSpec.describe "Items", type: :request do
       expect(response.body).not_to include("CUHK Student ID Card")
     end
   end
+
+  describe "GET /items/new and POST /items" do
+    let(:staff_user) do
+      User.create!(
+        name: "Library Staff",
+        email: "staff_items@link.cuhk.edu.hk",
+        password: "Password123!",
+        role: "staff",
+        organization: library
+      )
+    end
+
+    let(:student_user) do
+      User.create!(
+        name: "Student User",
+        email: "student_items@link.cuhk.edu.hk",
+        password: "Password123!",
+        role: "student"
+      )
+    end
+
+    it "redirects guests trying to access new item form" do
+      get new_item_path
+      expect(response).to redirect_to(login_path)
+    end
+
+    it "blocks students from creating a found item" do
+      post login_path, params: { email: student_user.email, password: "Password123!" }
+      expect {
+        post items_path, params: {
+          item: {
+            title: "TI-84 Calculator",
+            description: "Black graphing calculator",
+            category: "electronics",
+            location_found: "Library 3/F",
+            found_on: Date.current
+          }
+        }
+      }.not_to change(Item, :count)
+    end
+
+    it "allows staff to log a new found item" do
+      post login_path, params: { email: staff_user.email, password: "Password123!" }
+      get new_item_path
+      expect(response).to have_http_status(:ok)
+
+      expect {
+        post items_path, params: {
+          item: {
+            title: "TI-84 Calculator",
+            description: "Black graphing calculator",
+            category: "electronics",
+            location_found: "Library 3/F",
+            found_on: Date.current
+          }
+        }
+      }.to change(Item, :count).by(1)
+
+      created = Item.last
+      expect(created.status).to eq("available")
+      expect(created.organization).to eq(library)
+      expect(response).to redirect_to(item_path(created))
+    end
+  end
 end

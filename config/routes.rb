@@ -12,7 +12,7 @@ Rails.application.routes.draw do
   get "/my_claims", to: "claims#my_claims", as: :my_claims
 
   # Item browsing and nested claim submission
-  resources :items, only: [ :index, :show ] do
+  resources :items, only: [ :index, :show, :new, :create ] do
     member do
       patch :mark_collected
     end

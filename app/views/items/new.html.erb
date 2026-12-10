@@ -1,0 +1,71 @@
+<div style="max-width: 680px; margin: 32px auto; padding: 0 16px; font-family: system-ui, -apple-system, sans-serif; color: #1e293b;">
+  <div style="margin-bottom: 20px;">
+    <%= link_to "&larr; Back to Registry".html_safe, items_path, style: "font-size: 14px; color: #0284c7; text-decoration: none; font-weight: 600;" %>
+  </div>
+
+  <div style="background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+    <h1 style="margin: 0 0 6px; font-size: 22px; color: #0f172a;">Report a Found Item</h1>
+    <p style="margin: 0 0 20px; font-size: 14px; color: #64748b;">Log a newly turned-in item into the campus lost and found registry.</p>
+
+    <% if @item.errors.any? %>
+      <div style="background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 12px 14px; border-radius: 6px; margin-bottom: 18px; font-size: 14px;">
+        <strong>Please fix the following errors:</strong>
+        <ul style="margin: 6px 0 0; padding-left: 20px;">
+          <% @item.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <%= form_with model: @item, local: true do |f| %>
+      <div style="margin-bottom: 14px;">
+        <%= f.label :title, "Item Title", style: "display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #475569;" %>
+        <%= f.text_field :title, required: true, placeholder: "e.g., Silver MacBook Air 13-inch", style: "width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px;" %>
+      </div>
+
+      <div style="margin-bottom: 14px;">
+        <%= f.label :category, "Category", style: "display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #475569;" %>
+        <%= f.select :category,
+                     options_for_select([["Electronics", "electronics"], ["Clothing", "clothing"], ["Stationery", "stationery"], ["Other", "other"]], @item.category),
+                     { prompt: "Select a category" },
+                     required: true,
+                     style: "width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px; background: white;" %>
+      </div>
+
+      <div style="margin-bottom: 14px;">
+        <%= f.label :location_found, "Location Found", style: "display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #475569;" %>
+        <%= f.text_field :location_found, required: true, placeholder: "e.g., University Library 2/F Study Area", style: "width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px;" %>
+      </div>
+
+      <div style="margin-bottom: 14px;">
+        <%= f.label :found_on, "Date Found", style: "display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #475569;" %>
+        <%= f.date_field :found_on, required: true, style: "width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px;" %>
+      </div>
+
+      <% if current_user.organization_id.present? %>
+        <div style="margin-bottom: 14px;">
+          <span style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #475569;">Holding Facility</span>
+          <div style="padding: 8px 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 14px; color: #334155;">
+            <%= current_user.organization.name %>
+          </div>
+        </div>
+      <% else %>
+        <div style="margin-bottom: 14px;">
+          <%= f.label :organization_id, "Holding Facility", style: "display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #475569;" %>
+          <%= f.collection_select :organization_id, @organizations, :id, :name, { prompt: "Select a facility" }, required: true, style: "width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px; background: white;" %>
+        </div>
+      <% end %>
+
+      <div style="margin-bottom: 20px;">
+        <%= f.label :description, "Description", style: "display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #475569;" %>
+        <%= f.text_area :description, rows: 4, required: true, placeholder: "Color, brand, distinguishing marks...", style: "width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px;" %>
+      </div>
+
+      <div style="display: flex; gap: 10px;">
+        <%= f.submit "Log Found Item", style: "padding: 10px 18px; background: #0284c7; color: white; border: none; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer;" %>
+        <%= link_to "Cancel", items_path, style: "padding: 10px 16px; background: #f1f5f9; color: #334155; text-decoration: none; border-radius: 6px; font-size: 14px; font-weight: 500;" %>
+      </div>
+    <% end %>
+  </div>
+</div>
